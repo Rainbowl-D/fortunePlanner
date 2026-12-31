@@ -976,6 +976,7 @@ M1부터 M12까지 순서대로 작성합니다.
     <div class="recap-years" id="archiveYears"></div>
     <div id="archiveBody"></div>
     <div class="recap-actions">
+      <button class="btn btn-guide" id="archiveDeleteBtn">🗑 이 기록 삭제</button>
       <button class="btn btn-export" id="archiveSaveBtn">🖼 이미지로 저장</button>
     </div>
   </div>
@@ -2273,6 +2274,7 @@ M1부터 M12까지 순서대로 작성합니다.
       ? buildRecapCard(archiveEntry)
       : el("div", "recap-empty", "아직 보관된 리캡이 없어요. 해가 바뀌면 올해 기록이 여기에 쌓여요."));
     saveBtn.style.display = archiveEntry ? "" : "none";
+    document.getElementById("archiveDeleteBtn").style.display = archiveEntry ? "" : "none";
   }
 
   document.getElementById("archiveBtn").addEventListener("click", () => {
@@ -2280,6 +2282,15 @@ M1부터 M12까지 순서대로 작성합니다.
     archiveModal.classList.add("open");
   });
   document.getElementById("archiveCloseBtn").addEventListener("click", () => archiveModal.classList.remove("open"));
+  document.getElementById("archiveDeleteBtn").addEventListener("click", () => {
+    const year = archiveEntry.year;
+    if(!confirm(`${year}년 리캡 기록을 삭제할까요?\n삭제한 기록은 되돌릴 수 없어요. 남겨두고 싶다면 먼저 '플랜 저장하기'로 백업해 주세요.`)) return;
+    if(!updateArchive(a => { delete a[year]; })){
+      alert("삭제하지 못했어요. 다시 시도해 주세요.");
+      return;
+    }
+    showArchiveYear();
+  });
   document.getElementById("archiveSaveBtn").addEventListener("click", () => saveRecapImage(archiveEntry));
   document.getElementById("recapPrevBtn").addEventListener("click", () => showPage(pageIndex - 1));
   document.getElementById("recapNextBtn").addEventListener("click", () => showPage(pageIndex + 1));
