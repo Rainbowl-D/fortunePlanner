@@ -651,6 +651,10 @@
   @keyframes recapPop{ 0%{ opacity:0; transform:scale(.3); } 70%{ opacity:1; transform:scale(1.25); } 100%{ transform:scale(1); } }
   @media (prefers-reduced-motion: reduce){ .recap-anim, .recap-anim *{ animation:none !important; } }
 
+  .settle-fab{ position:fixed; right:20px; bottom:20px; z-index:900; border:2px solid #fff; border-radius:999px; padding:15px 22px; font-family:inherit; font-size:15px; font-weight:800; color:#fff; background:linear-gradient(135deg,#ff416c,#ff4b2b); box-shadow:0 8px 24px rgba(255,65,108,0.45); cursor:pointer; }
+  .settle-fab[hidden]{ display:none; }
+  body.has-settle-fab footer{ padding-bottom:90px; }
+
   .notice-toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); background:var(--color-text-main); color:#fff; padding:12px 18px; border-radius:12px; font-size:13.5px; z-index:1000; }
 
   /* ============ 미디어 쿼리 (화면 대응 최적화) ============ */
@@ -805,6 +809,9 @@
   </div>
 </div>
 
+<!-- 12/25 ~ 12/31 미리 정산 버튼 -->
+<button class="settle-fab" id="settleBtn" hidden></button>
+
 <!-- 새해 자동 리캡 팝업 -->
 <div class="modal-overlay" id="recapModal">
   <div class="recap-box" role="dialog" aria-modal="true" aria-label="지난해 리캡">
@@ -849,6 +856,7 @@
   // 연도 값이 없는 기존 데이터/백업은 이 해의 기록으로 간주
   const LEGACY_YEAR = 2026;
   const RECAP_AUTO_DAYS = 7; // 1월 1일 ~ 7일
+  const SETTLE_FROM_DAY = 25; // 12월 25일 ~ 31일
   const MONTH_NAMES = ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
   const QUARTER_OF = m => Math.floor((m-1)/3)+1; 
   const HALF_OF = m => m <= 6 ? 1 : 2;
@@ -1025,6 +1033,9 @@
 
   const rolledOver = rollover();
 
+  // 미리 정산하면 본판이 다음 해가 되므로, 그때는 지난 달이 없는 것으로 계산
+  const boardMonth = () => state.year > currentYear ? 1 : currentMonth;
+
   // 탭을 켜둔 채 해가 바뀐 경우
   const loadedYear = new Date().getFullYear();
   function reloadIfYearChanged(){
@@ -1042,9 +1053,6 @@
   const userTitleEl = document.getElementById("userTitle");
   const yearLabelEl = document.getElementById("yearLabel");
   const todayLabelEl = document.getElementById("todayLabel");
-
-  yearLabelEl.textContent = currentYear + "년";
-  todayLabelEl.textContent = `오늘은 ${currentYear}년 ${currentMonth}월 ${today.getDate()}일이에요. 지난 달까지는 정산 완료, 이번 달부터는 새로운 페이지예요.`;
 
   function setEditableState(el, value, placeholder){
     if(!el) return;
@@ -1207,7 +1215,7 @@
   /* ---------------- RENDER MONTH CARD ---------------- */
   function renderMonthCard(month){
     const q = QUARTER_OF(month);
-    const isPast = month < currentMonth;
+    const isPast = month < boardMonth();
     const isMvp = activeMvpMonths.includes(month);
 
     const card = document.createElement("div");
@@ -1246,7 +1254,7 @@
 
     const head = document.createElement("div");
     head.className = "month-head";
-    head.innerHTML = `<span class="m-name">${MONTH_NAMES[month-1]}</span><span class="m-year-tag">${currentYear}</span>`;
+    head.innerHTML = `<span class="m-name">${MONTH_NAMES[month-1]}</span><span class="m-year-tag">${state.year}</span>`;
     card.appendChild(head);
 
     const totalActions = [
@@ -1399,7 +1407,7 @@
   }
 
   function calculateGlobalStats() {
-    const progressPercent = Math.round(((currentMonth - 1) / 12) * 100);
+    const progressPercent = Math.round(((boardMonth() - 1) / 12) * 100);
     document.getElementById("totalProgress").textContent = `${progressPercent}%`;
 
     let totalFortuneEventsCount = 0;
@@ -1412,7 +1420,7 @@
       const fortuneList = state.months[m].fortune;
       const manualList = state.months[m].manual;
 
-      if (m < currentMonth) {
+      if (m < boardMonth()) {
         const pastMonthEvents = fortuneList.filter(it => it.type === "event");
         totalFortuneEventsCount += pastMonthEvents.length;
         totalActiveEventsCount += pastMonthEvents.filter(it => !it.cancelled).length;
@@ -1461,7 +1469,7 @@
       let maxScore = -1;
       let targetMonth = -1;
       monthList.forEach(m => {
-        if (m < currentMonth) {
+        if (m < boardMonth()) {
           const score = monthlyStarCounts[m];
           if (score > 0 && score > maxScore) {
             maxScore = score;
@@ -1477,7 +1485,7 @@
     let yearlyMaxScore = -1;
     let yearlyMvpMonthNum = -1;
     for (let m = 1; m <= 12; m++) {
-      if (m < currentMonth) {
+      if (m < boardMonth()) {
         const score = monthlyStarCounts[m];
         if (score > 0 && score > yearlyMaxScore) {
           yearlyMaxScore = score;
@@ -1494,7 +1502,32 @@
     }
   }
 
+  // 본판 연도에 따라 달라지는 문구와 버튼
+  function refreshYearUI(){
+    const isNextYear = state.year > currentYear;
+    const dateText = `오늘은 ${currentYear}년 ${currentMonth}월 ${today.getDate()}일이에요.`;
+    yearLabelEl.textContent = state.year + "년";
+    todayLabelEl.textContent = isNextYear
+      ? `${dateText} ${currentYear}년 정산을 마쳤어요. ${state.year}년 계획을 미리 세워보세요.`
+      : `${dateText} 지난 달까지는 정산 완료, 이번 달부터는 새로운 페이지예요.`;
+
+    const canSettle = currentMonth === 12 && today.getDate() >= SETTLE_FROM_DAY && state.year === currentYear;
+    const settleBtn = document.getElementById("settleBtn");
+    settleBtn.textContent = `🎁 ${currentYear}년 미리 정산하기`;
+    settleBtn.hidden = !canSettle;
+    document.body.classList.toggle("has-settle-fab", canSettle);
+
+    // 다음 해를 계획할 때는 AI 프롬프트의 '올해'도 다음 해로 바꿈
+    const forYear = text => !isNextYear ? text : text
+      .replace(/올해 남은 (기간|달) 동안/g, `${state.year}년 한 해 동안`)
+      .replace(/올해/g, `${state.year}년`);
+    document.getElementById("goalPromptCode").textContent = forYear(GOAL_PROMPT_TEXT);
+    document.getElementById("promptCode").textContent = forYear(PROMPT_TEXT);
+    document.getElementById("tarotPromptCode").textContent = forYear(TAROT_PROMPT_TEXT);
+  }
+
   function render(){
+    refreshYearUI();
     calculateGlobalStats();
     renderCalendar();
   }
@@ -1556,9 +1589,6 @@
   const promptCode = document.getElementById("promptCode");
   const tarotPromptCode = document.getElementById("tarotPromptCode");
   
-  if(goalPromptCode) goalPromptCode.textContent = GOAL_PROMPT_TEXT;
-  if(promptCode) promptCode.textContent = PROMPT_TEXT;
-  if(tarotPromptCode) tarotPromptCode.textContent = TAROT_PROMPT_TEXT;
 
   const tabButtons = document.querySelectorAll(".prompt-tabs .tab-btn");
   tabButtons.forEach(btn => {
@@ -1641,7 +1671,7 @@
       }).then(canvas => {
         const link = document.createElement("a");
         const namePart = state.name ? state.name + "_" : "";
-        link.download = `${namePart}${currentYear}년_플래너.png`;
+        link.download = `${namePart}${state.year}년_플래너.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
       });
@@ -1655,8 +1685,8 @@
       const isConfirm = confirm("정말로 모든 데이터를 삭제하고 초기화하시겠습니까?\n작성하신 운세와 수기 데이터, 플래너 타이틀이 모두 초기화됩니다.");
       
       if (isConfirm) {
-        localStorage.removeItem(STORAGE_KEY);
-        state = emptyState();
+        state = { ...emptyState(), year: state.year };
+        saveState();
 
         const archive = readArchive();
         if (archive && Object.keys(archive).length > 0 &&
@@ -1738,8 +1768,11 @@
           return;
         }
 
+        // 미리 정산한 해의 백업을 불러오면 정산 전으로 되돌림
+        if (!updateArchive(a => { delete a[restored.year]; })) throw new Error("지난 리캡 정리에 실패했습니다.");
         state = restored;
-        saveState();
+        // 본판 연도가 뒤로 갈 수 있어 saveState의 연도 검사 없이 저장
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         
         setEditableState(userNameEl, state.name, "이름");
         setEditableState(userTitleEl, state.title, "올해의 다짐을 적어보세요");
@@ -2031,12 +2064,41 @@
     if(currentMonth !== 1 || today.getDate() > RECAP_AUTO_DAYS) return false;
     const entry = (readArchive() || {})[currentYear - 1];
     if(!entry || entry.hideAuto) return false;
-    popupEntry = entry;
-    pages = buildRecapPages(entry);
-    recapModal.classList.add("open");
-    showPage(0);
+    openRecapBook(entry, true);
     return true;
   }
+
+  function openRecapBook(entry, canHide){
+    popupEntry = entry;
+    pages = buildRecapPages(entry);
+    pageIndex = 0;
+    document.getElementById("recapBody").replaceChildren();
+    document.getElementById("recapHideBtn").style.display = canHide ? "" : "none";
+    recapModal.classList.add("open");
+    showPage(0);
+  }
+
+  document.getElementById("settleBtn").addEventListener("click", () => {
+    const nextYear = currentYear + 1;
+    const hadContent = hasContent(state);
+    const message = hadContent
+      ? `${currentYear}년을 지금 정산할까요?\n\n본판의 ${currentYear}년 기록은 비워지고 '📚 지난 리캡'에 보관되며, ${nextYear}년 플랜이 시작됩니다.\n되돌리고 싶을 수 있다면 먼저 '플랜 저장하기'로 백업해 주세요.`
+      : `정산할 기록이 없어요. 바로 ${nextYear}년 플랜을 시작할까요?`;
+    if(!confirm(message)) return;
+
+    const entry = toArchiveEntry(state);
+    if(hadContent && !updateArchive(a => { a[entry.year] = entry; })){
+      alert("기록을 보관하지 못해 정산을 멈췄어요. '플랜 저장하기'로 백업해 주세요.");
+      return;
+    }
+    state = { name: state.name, title: "", mode: state.mode, year: nextYear, months: defaultMonths() };
+    saveState();
+    setEditableState(userTitleEl, state.title, "올해의 다짐을 적어보세요");
+    document.getElementById("fortuneInput").value = "";
+    render();
+    window.scrollTo(0, 0);
+    if(hadContent) openRecapBook(entry, false);
+  });
 
   function showArchiveYear(year){
     const archive = readArchive() || {};
