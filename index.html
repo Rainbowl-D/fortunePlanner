@@ -583,6 +583,76 @@
   .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top: 14px; }
   .goal-section-wrapper { border: 1.5px dashed var(--color-text-main-soft); border-radius: 16px; padding: 18px; background: #fafafa; margin: 20px 0; }
 
+  /* ============ YEAR RECAP ============ */
+  .recap-box{ background:#fff; border-radius:22px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; padding:16px; box-shadow:0 20px 60px rgba(0,0,0,0.25); }
+  .recap-actions{ display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-top:14px; }
+  .recap-head-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .recap-head-row h2{ margin:0; font-size:17px; }
+  .recap-close{ background:none; border:none; font-size:20px; cursor:pointer; color:var(--color-text-main-soft); }
+  .recap-years{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .recap-years button{ border:1.5px solid var(--color-text-main); background:#fff; color:var(--color-text-main); border-radius:999px; padding:5px 14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .recap-years button.active{ background:var(--color-text-main); color:#fff; }
+  .recap-empty{ text-align:center; color:var(--color-text-main-soft); font-size:14px; padding:36px 10px; }
+
+  .recap-card{ background:var(--bg-app); border:2px solid var(--color-text-main); border-radius:18px; padding:24px 22px; color:var(--color-text-main); word-break:keep-all; overflow-wrap:anywhere; }
+  .recap-eyebrow{ font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--color-text-main-soft); }
+  .recap-title{ font-size:24px; font-weight:800; margin-top:4px; }
+  .recap-motto{ font-size:13.5px; color:var(--color-text-main-soft); margin-top:4px; }
+  .recap-stats{ display:flex; gap:10px; margin-top:18px; }
+  .recap-stat{ flex:1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; }
+  .recap-stat-label{ font-size:12px; font-weight:700; color:var(--color-text-main-soft); }
+  .recap-stat-value{ font-size:30px; font-weight:800; line-height:1.3; }
+  .recap-stat-sub{ font-size:11.5px; color:var(--color-text-main-soft); }
+  .recap-mvp{ margin-top:12px; background:#fff; border:2px solid #ff416c; border-radius:14px; padding:14px 16px; }
+  .recap-mvp-title{ font-size:17px; font-weight:800; }
+  .recap-mvp ul{ margin:8px 0 0; padding-left:18px; font-size:13.5px; }
+  .recap-mvp li{ margin-bottom:3px; }
+  .recap-muted{ font-size:12.5px; color:var(--color-text-main-soft); margin-top:6px; }
+  .recap-chart-title{ font-size:12px; font-weight:800; color:var(--color-text-main-soft); margin:18px 0 6px; }
+  .recap-chart{ display:flex; gap:4px; }
+  .recap-col{ flex:1; min-width:0; white-space:nowrap; letter-spacing:-0.06em; text-align:center; font-size:10.5px; color:var(--color-text-main-soft); }
+  .recap-track{ position:relative; height:56px; background:#eceef3; border-radius:4px; overflow:hidden; margin-bottom:3px; }
+  .recap-fill{ position:absolute; left:0; bottom:0; width:100%; background:var(--color-text-main); }
+  .recap-col.mvp{ color:#ff416c; font-weight:800; }
+  .recap-col.mvp .recap-fill{ background:#ff416c; }
+  .recap-comment{ margin-top:16px; font-size:13.5px; font-weight:700; text-align:center; }
+  .recap-brand{ margin-top:10px; font-size:11px; text-align:center; color:var(--color-text-main-soft); }
+  .recap-export-stage{ position:absolute; left:-10000px; top:0; width:540px; }
+
+  .recap-table{ width:100%; border-collapse:collapse; table-layout:fixed; background:#fff; font-size:12px; text-align:center; }
+  .recap-table th, .recap-table td{ border:1px solid var(--line); padding:5px 2px; }
+  .recap-table th{ background:#f1f3f7; font-weight:700; color:var(--color-text-main-soft); }
+  .recap-table td{ font-weight:800; }
+  .recap-table small{ display:block; font-size:10px; font-weight:500; color:var(--color-text-main-soft); }
+
+  /* ---- 1월 첫 주 팝업 전용: 페이지 넘김 ---- */
+  .recap-book{ position:relative; perspective:1400px; }
+  .recap-page{ transform-origin:left center; backface-visibility:hidden; }
+  .recap-page.turning{ position:absolute; left:0; top:0; width:100%; z-index:2; box-shadow:8px 0 24px rgba(0,0,0,0.18); }
+  .recap-slide{ min-height:440px; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+  .recap-slide .recap-mvp{ text-align:left; }
+  .recap-big{ font-size:68px; font-weight:800; line-height:1.2; margin:8px 0; }
+  .recap-emoji{ font-size:56px; }
+  .recap-slide .recap-table{ margin-top:18px; }
+  .recap-dots{ display:flex; justify-content:center; gap:6px; margin-top:12px; }
+  .recap-dots span{ width:7px; height:7px; border-radius:50%; background:#d5d8e0; }
+  .recap-dots span.active{ background:var(--color-text-main); }
+  .recap-nav{ display:flex; justify-content:space-between; gap:8px; margin-top:10px; }
+  .recap-nav .btn:disabled{ visibility:hidden; }
+  .recap-anim > *{ animation:recapRise .5s ease both; }
+  .recap-anim > *:nth-child(2){ animation-delay:.15s; }
+  .recap-anim > *:nth-child(3){ animation-delay:.3s; }
+  .recap-anim > *:nth-child(4){ animation-delay:.45s; }
+  .recap-anim > *:nth-child(n+5){ animation-delay:.6s; }
+  .recap-anim .recap-fill{ animation:recapGrow .8s .4s ease both; transform-origin:bottom; }
+  .recap-anim .recap-emoji{ animation:recapPop .7s ease both; }
+  @keyframes recapRise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+  @keyframes recapGrow{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+  @keyframes recapPop{ 0%{ opacity:0; transform:scale(.3); } 70%{ opacity:1; transform:scale(1.25); } 100%{ transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce){ .recap-anim, .recap-anim *{ animation:none !important; } }
+
+  .notice-toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); background:var(--color-text-main); color:#fff; padding:12px 18px; border-radius:12px; font-size:13.5px; z-index:1000; }
+
   /* ============ 미디어 쿼리 (화면 대응 최적화) ============ */
   @media (max-width: 1280px) {
     body { padding: 40px 16px 80px; }
@@ -648,6 +718,7 @@
     </div>
     <div class="toolbar-group" data-html2canvas-ignore="true">
       <button class="btn btn-export" id="guideBtn">💡 사용 가이드</button>
+      <button class="btn btn-guide" id="archiveBtn">📚 지난 리캡</button>
       <button class="btn btn-guide" id="resetBtn">⛔ 전체 데이터 초기화</button>
       <button class="btn btn-guide" id="downloadBackupBtn">💾 플랜 저장하기</button>
       <button class="btn btn-guide" id="uploadBackupBtn">📂 플랜 불러오기</button>
@@ -660,7 +731,7 @@
   <div class="fortune-input-card" data-html2canvas-ignore="true">
     <h3>🔮 AI 운세 텍스트 붙여넣기</h3>
     <p>가이드에서 복사한 프롬프트로 AI에게 답변을 받은 뒤, 마지막 "웹사이트 붙여넣기용 규격 코드" 부분만 아래 박스에 붙여넣고 적용해 주세요.</p>
-    <textarea id="fortuneInput" placeholder="[M1] ⚡이벤트1▲이벤트2 | 📝계획1▲계획2&#10;[M2] ⚡이벤트1 | 📝계획1▲계획2 ..."></textarea>
+    <textarea id="fortuneInput" placeholder="[M1] 이벤트1▲이벤트2 | 계획1▲계획2&#10;[M2] 이벤트1 | 계획1▲계획2 ..."></textarea>
     <div class="row-actions">
       <button class="btn btn-apply" id="applyFortuneBtn">🔮 운세 적용하기</button>
       <span class="toast-msg" id="fortuneToast">운세가 반영되었습니다!</span>
@@ -734,6 +805,38 @@
   </div>
 </div>
 
+<!-- 새해 자동 리캡 팝업 -->
+<div class="modal-overlay" id="recapModal">
+  <div class="recap-box" role="dialog" aria-modal="true" aria-label="지난해 리캡">
+    <div class="recap-book" id="recapBody"></div>
+    <div class="recap-dots" id="recapDots"></div>
+    <div class="recap-nav">
+      <button class="btn btn-guide" id="recapPrevBtn">← 이전</button>
+      <button class="btn btn-export" id="recapNextBtn">다음 →</button>
+    </div>
+    <div class="recap-actions">
+      <button class="btn btn-guide" id="recapHideBtn">다시 보지 않기</button>
+      <button class="btn btn-guide" id="recapCloseBtn">닫기</button>
+      <button class="btn btn-export" id="recapSaveBtn">🖼 이미지로 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 지난 리캡 모아보기 -->
+<div class="modal-overlay" id="archiveModal">
+  <div class="recap-box" role="dialog" aria-modal="true" aria-label="지난 리캡">
+    <div class="recap-head-row">
+      <h2>📚 지난 리캡</h2>
+      <button class="recap-close" id="archiveCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="recap-years" id="archiveYears"></div>
+    <div id="archiveBody"></div>
+    <div class="recap-actions">
+      <button class="btn btn-export" id="archiveSaveBtn">🖼 이미지로 저장</button>
+    </div>
+  </div>
+</div>
+
 <footer>Copyright ⓒ 2026. Rainbowl</footer>
 
 <script>
@@ -742,6 +845,10 @@
 
   /* ---------------- CONSTANTS ---------------- */
   const STORAGE_KEY = "yearPlannerState_v1";
+  const ARCHIVE_KEY = "yearPlannerArchive_v1";
+  // 연도 값이 없는 기존 데이터/백업은 이 해의 기록으로 간주
+  const LEGACY_YEAR = 2026;
+  const RECAP_AUTO_DAYS = 7; // 1월 1일 ~ 7일
   const MONTH_NAMES = ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
   const QUARTER_OF = m => Math.floor((m-1)/3)+1; 
   const HALF_OF = m => m <= 6 ? 1 : 2;
@@ -796,14 +903,14 @@
 - 각 월의 핵심 이벤트와 계획은 반드시 각각 2~3개씩 구체적으로 도출해야 하며, 자바스크립트 파싱을 위해 이벤트와 계획 사이를 파이프 기호(|)로 정확히 경계 분리해 주어야 합니다. 다수의 항목은 세모 기호(▲)로 구분합니다.
 
 [출력 규격 양식]
-[M1] ⚡이벤트1▲이벤트2▲이벤트3 | 📝계획1▲계획2▲계획3
-[M2] ⚡이벤트1▲이벤트2 | 📝계획1▲계획2▲계획3
+[M1] 이벤트1▲이벤트2▲이벤트3 | 계획1▲계획2▲계획3
+[M2] 이벤트1▲이벤트2 | 계획1▲계획2▲계획3
 ...
-[M12] ⚡이벤트1▲이벤트2▲이벤트3 | 📝계획1▲계획2
+[M12] 이벤트1▲이벤트2▲이벤트3 | 계획1▲계획2
 
 [실제 출력 예시]
-[M1] ⚡새로운 계약운이 들어오는 시기▲문서상 이득이 생길 수 있음 | 📝포트폴리오를 적극적으로 다듬기▲기존 포맷 수정하기▲새 계약서 꼼꼼히 검토하기
-[M2] ⚡주변 사람과의 마찰이나 구설수 조심▲예상치 못한 업무 수정 요청 | 📝중요한 미팅은 중순 이후로 잡기▲회의 시 말을 아끼고 기록 위주로 하기`;
+[M1] 새로운 계약운이 들어오는 시기▲문서상 이득이 생길 수 있음 | 포트폴리오를 적극적으로 다듬기▲기존 포맷 수정하기▲새 계약서 꼼꼼히 검토하기
+[M2] 주변 사람과의 마찰이나 구설수 조심▲예상치 못한 업무 수정 요청 | 중요한 미팅은 중순 이후로 잡기▲회의 시 말을 아끼고 기록 위주로 하기`;
 
   const TAROT_PROMPT_TEXT = `당신은 유저가 이미 리딩받은 '1년 타로 운세 결과'를 분석하여, 이를 웹사이트 플래너 시스템에 등록할 수 있는 직관적인 이벤트와 실천적 라이프 코칭 계획으로 정밀 가공하는 데이터 정제 마스터입니다.
 
@@ -812,20 +919,20 @@
 ---
 
 ### [출력 규칙]
-1. 유저가 제공한 각 월별 타로 카드의 상징과 리딩 내용을 기반으로, 그 달에 일어날 가능성이 높은 외부 환경이나 심리적 변화를 '⚡이벤트'로 추출하세요.
-2. 해당 카드의 조언(Advice)이나 경고, 그리고 유저의 개인적 목표를 달성하기 위해 그 달에 반드시 실행해야 할 행동 지침을 구체적인 '📝계획'으로 도출하세요.
+1. 유저가 제공한 각 월별 타로 카드의 상징과 리딩 내용을 기반으로, 그 달에 일어날 가능성이 높은 외부 환경이나 심리적 변화를 '이벤트'로 추출하세요.
+2. 해당 카드의 조언(Advice)이나 경고, 그리고 유저의 개인적 목표를 달성하기 위해 그 달에 반드시 실행해야 할 행동 지침을 구체적인 '계획'으로 도출하세요.
 3. 각 월의 핵심 이벤트와 계획은 반드시 각각 2~3개씩 구체적으로 도출해야 합니다.
 4. 자바스크립트 파싱을 위해 이벤트와 계획 사이를 파이프 기호(|)로 정확히 경계 분리해야 하며, 다수의 항목은 세모 기호(▲)로 구분해야 합니다.
 
 [출력 규격 양식]
-[M1] ⚡이벤트1▲이벤트2▲이벤트3 | 📝계획1▲계획2▲계획3
-[M2] ⚡이벤트1▲이벤트2 | 📝계획1▲계획2▲계획3
+[M1] 이벤트1▲이벤트2▲이벤트3 | 계획1▲계획2▲계획3
+[M2] 이벤트1▲이벤트2 | 계획1▲계획2▲계획3
 ...
-[M12] ⚡이벤트1▲이벤트2▲이벤트3 | 📝계획1▲계획2
+[M12] 이벤트1▲이벤트2▲이벤트3 | 계획1▲계획2
 
 [실제 출력 예시]
-[M1] ⚡마법사 카드의 영향으로 새로운 프로젝트를 시작할 기회가 옴▲창의적인 아이디어가 샘솟는 시기 | 📝미뤄뒀던 기획서 작성 끝내기▲새로운 기술 강좌나 툴 학습 시작하기▲자신감 있게 의견 피력하기
-[M2] ⚡타워 카드의 영향으로 예상치 못한 일정 변경이나 계획의 차질 발생▲스트레스 관리가 필요한 시기 | 📝플랜B 시나리오 미리 준비하기▲무리한 약속 잡지 않고 휴식 시간 확보하기▲상황을 감정적으로 받아들이지 않기`;
+[M1] 마법사 카드의 영향으로 새로운 프로젝트를 시작할 기회가 옴▲창의적인 아이디어가 샘솟는 시기 | 미뤄뒀던 기획서 작성 끝내기▲새로운 기술 강좌나 툴 학습 시작하기▲자신감 있게 의견 피력하기
+[M2] 타워 카드의 영향으로 예상치 못한 일정 변경이나 계획의 차질 발생▲스트레스 관리가 필요한 시기 | 플랜B 시나리오 미리 준비하기▲무리한 약속 잡지 않고 휴식 시간 확보하기▲상황을 감정적으로 받아들이지 않기`;
 
   /* ---------------- STATE ---------------- */
   const today = new Date();
@@ -842,29 +949,89 @@
     return obj;
   }
 
+  function normalizeState(parsed){
+    if(!parsed.months) parsed.months = defaultMonths();
+    for(let m=1;m<=12;m++){
+      if(!parsed.months[m]) parsed.months[m] = { fortune: [], manual: [] };
+      if(!parsed.months[m].fortune) parsed.months[m].fortune = [];
+      if(!parsed.months[m].manual) parsed.months[m].manual = [];
+    }
+    if(!parsed.mode) parsed.mode = "half";
+    parsed.year = Number(parsed.year) || LEGACY_YEAR;
+    return parsed;
+  }
+
+  function emptyState(){
+    return { name:"", title:"", mode:"half", year: currentYear, months: defaultMonths() };
+  }
+
   function loadState(){
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
-      if(raw){
-        const parsed = JSON.parse(raw);
-        if(!parsed.months) parsed.months = defaultMonths();
-        for(let m=1;m<=12;m++){
-          if(!parsed.months[m]) parsed.months[m] = { fortune: [], manual: [] };
-          if(!parsed.months[m].fortune) parsed.months[m].fortune = [];
-          if(!parsed.months[m].manual) parsed.months[m].manual = [];
-        }
-        if(!parsed.mode) parsed.mode = "half";
-        return parsed;
-      }
+      if(raw) return normalizeState(JSON.parse(raw));
     }catch(e){ console.warn("state load failed", e); }
-    return { name:"", title:"", mode:"half", months: defaultMonths() };
+    return emptyState();
   }
 
   let state = loadState();
 
   function saveState(){
+    // 작년부터 열려 있던 탭이 새해 데이터를 덮어쓰지 않도록 확인
+    let storedYear = 0;
+    try{ storedYear = Number(JSON.parse(localStorage.getItem(STORAGE_KEY)).year) || 0; }catch(e){}
+    if(storedYear > state.year){ location.reload(); return; }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
+
+  /* ---------------- ARCHIVE & ROLLOVER ---------------- */
+  // 읽기에 실패하면 null (손상된 보관함을 빈 값으로 덮어쓰지 않기 위함)
+  function readArchive(){
+    try{
+      return JSON.parse(localStorage.getItem(ARCHIVE_KEY)) || {};
+    }catch(e){ console.warn("archive load failed", e); return null; }
+  }
+
+  function updateArchive(change){
+    const archive = readArchive();
+    if(!archive) return false;
+    change(archive);
+    try{
+      localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archive));
+      return true;
+    }catch(e){ console.warn("archive save failed", e); return false; }
+  }
+
+  function hasContent(data){
+    if(data.title) return true;
+    return Object.values(data.months).some(m => m.fortune.length || m.manual.length);
+  }
+
+  function toArchiveEntry(data){
+    return { year: data.year, name: data.name, title: data.title, months: data.months, hideAuto: false };
+  }
+
+  // 해가 바뀌었으면: 지난 데이터를 보관한 뒤 본판을 초기화 (이름과 보기 방식은 유지)
+  function rollover(){
+    if(state.year >= currentYear) return false;
+    const hadContent = hasContent(state);
+    if(hadContent && !updateArchive(a => { a[state.year] = toArchiveEntry(state); })){
+      alert("지난해 기록을 보관하지 못해 초기화를 미뤘어요. '플랜 저장하기'로 백업해 주세요.");
+      return false;
+    }
+    state = { name: state.name, title: "", mode: state.mode, year: currentYear, months: defaultMonths() };
+    saveState();
+    return hadContent;
+  }
+
+  const rolledOver = rollover();
+
+  // 탭을 켜둔 채 해가 바뀐 경우
+  const loadedYear = new Date().getFullYear();
+  function reloadIfYearChanged(){
+    if(new Date().getFullYear() !== loadedYear) location.reload();
+  }
+  document.addEventListener("visibilitychange", reloadIfYearChanged);
+  setInterval(reloadIfYearChanged, 60000);
 
   function uid(){
     return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
@@ -1132,8 +1299,8 @@
     addFortuneRow.setAttribute("data-html2canvas-ignore", "true");
     addFortuneRow.innerHTML = `
       <select>
-        <option value="event">⚡이벤트</option>
-        <option value="action">📝계획</option>
+        <option value="event">이벤트</option>
+        <option value="action">계획</option>
       </select>
       <input type="text" placeholder="운세 추가" />
       <button title="추가">＋</button>
@@ -1152,7 +1319,7 @@
     manualBox.className = "group-box manual-box";
     const manualTitle = document.createElement("div");
     manualTitle.className = "group-title";
-    manualTitle.textContent = "📝 수기";
+    manualTitle.textContent = " 수기";
     manualBox.appendChild(manualTitle);
 
     const manualList = document.createElement("div");
@@ -1173,8 +1340,8 @@
     addManualRow.setAttribute("data-html2canvas-ignore", "true");
     addManualRow.innerHTML = `
       <select>
-        <option value="event">⚡이벤트</option>
-        <option value="action">📝계획</option>
+        <option value="event">이벤트</option>
+        <option value="action">계획</option>
       </select>
       <input type="text" placeholder="수기 추가" />
       <button title="추가">＋</button>
@@ -1345,8 +1512,8 @@
       if(month < 1 || month > 12) return;
       const eventsRaw = m[2].trim();
       const actionsRaw = m[3].trim();
-      const events = eventsRaw.split("▲").map(s=>s.replace(/[⚡📝]/g,"").trim()).filter(Boolean);
-      const actions = actionsRaw.split("▲").map(s=>s.replace(/[⚡📝]/g,"").trim()).filter(Boolean);
+      const events = eventsRaw.split("▲").map(s=>s.replace(/[]/g,"").trim()).filter(Boolean);
+      const actions = actionsRaw.split("▲").map(s=>s.replace(/[]/g,"").trim()).filter(Boolean);
       result[month] = { events, actions };
     });
     return result;
@@ -1489,12 +1656,13 @@
       
       if (isConfirm) {
         localStorage.removeItem(STORAGE_KEY);
-        state = { 
-          name: "", 
-          title: "", 
-          mode: "half", 
-          months: defaultMonths() 
-        };
+        state = emptyState();
+
+        const archive = readArchive();
+        if (archive && Object.keys(archive).length > 0 &&
+            confirm("지난 해 리캡 기록도 함께 삭제할까요?\n[취소]를 누르면 지난 리캡은 남습니다.")) {
+          localStorage.removeItem(ARCHIVE_KEY);
+        }
         
         setEditableState(userNameEl, state.name, "이름");
         setEditableState(userTitleEl, state.title, "올해의 다짐을 적어보세요");
@@ -1513,9 +1681,9 @@
   /* ---------------- DATA BACKUP & RESTORE ---------------- */
   document.getElementById("downloadBackupBtn").addEventListener("click", () => {
     try {
-      const dataStr = JSON.stringify(state, null, 2);
+      const dataStr = JSON.stringify({ ...state, archive: readArchive() || {} }, null, 2);
       const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-      const exportFileDefaultName = `포춘플래너_백업_${new Date().toISOString().slice(0,10)}.json`;
+      const exportFileDefaultName = `포춘플래너_백업_${currentYear}-${String(currentMonth).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}.json`;
       
       const linkElement = document.createElement('a');
       linkElement.setAttribute('href', dataUri);
@@ -1550,7 +1718,27 @@
           throw new Error("올바르지 않은 백업 파일 형식입니다.");
         }
 
-        state = parsed;
+        const incomingArchive = parsed.archive || {};
+        delete parsed.archive;
+        const restored = normalizeState(parsed);
+        const isOldYear = restored.year < currentYear;
+
+        const archived = updateArchive(a => {
+          Object.values(incomingArchive).forEach(entry => {
+            const data = normalizeState(entry);
+            a[data.year] = data;
+          });
+          if (isOldYear && hasContent(restored)) a[restored.year] = toArchiveEntry(restored);
+        });
+        if (!archived) throw new Error("지난 리캡 보관에 실패했습니다.");
+
+        // 지난 해 백업은 본판을 건드리지 않고 보관함으로만 넣음
+        if (isOldYear) {
+          alert(`${restored.year}년 백업이라 '📚 지난 리캡'에 넣었어요. 올해 플랜은 그대로입니다.`);
+          return;
+        }
+
+        state = restored;
         saveState();
         
         setEditableState(userNameEl, state.name, "이름");
@@ -1569,9 +1757,333 @@
     reader.readAsText(file);
   });
 
+  /* ---------------- YEAR RECAP ---------------- */
+  const percent = (part, total) => total > 0 ? Math.round((part / total) * 100) : null;
+
+  function computeRecap(entry){
+    let events = 0, hits = 0, actions = 0, done = 0, mvp = null, mvpStars = 0;
+    const months = [], monthlyAccuracy = [];
+    for(let m=1;m<=12;m++){
+      const { fortune, manual } = entry.months[m];
+      const all = [...fortune, ...manual];
+      const fortuneEvents = fortune.filter(it => it.type === "event");
+      const monthActions = all.filter(it => it.type === "action");
+      const monthDone = monthActions.filter(it => it.checked && !it.cancelled).length;
+      const stars = all.filter(it => it.starred && !it.cancelled).length;
+
+      const monthHits = fortuneEvents.filter(it => !it.cancelled).length;
+      events += fortuneEvents.length;
+      hits += monthHits;
+      monthlyAccuracy.push({ rate: percent(monthHits, fortuneEvents.length), hits: monthHits, total: fortuneEvents.length });
+      actions += monthActions.length;
+      done += monthDone;
+      months.push(percent(monthDone, monthActions.length) || 0);
+      if(stars > mvpStars){ mvpStars = stars; mvp = m; }
+    }
+
+    let highlights = [];
+    if(mvp){
+      const all = [...entry.months[mvp].fortune, ...entry.months[mvp].manual].filter(it => !it.cancelled);
+      highlights = all.filter(it => it.type === "event").sort((x,y) => !!y.starred - !!x.starred);
+      if(highlights.length === 0) highlights = all.filter(it => it.starred);
+      highlights = highlights.slice(0,3);
+    }
+
+    return {
+      events, hits, actions, done, months, monthlyAccuracy, mvp, mvpStars, highlights,
+      accuracy: percent(hits, events),
+      achievement: percent(done, actions)
+    };
+  }
+
+  function recapComment(r){
+    if(r.accuracy === null && r.achievement === null) return "기록이 쌓이면 더 풍성한 리캡을 볼 수 있어요.";
+    if(r.achievement >= 80) return "계획한 건 해내는 한 해였어요 🔥";
+    if(r.accuracy >= 80) return "운세가 꽤 잘 들어맞은 한 해였어요 🔮";
+    if(r.achievement >= 50) return "계획의 절반 이상을 해냈어요 👏";
+    return "한 해 동안 수고했어요. 새 페이지를 시작해요 🌱";
+  }
+
+  // 사용자 입력은 textContent로만 넣음
+  function el(tag, className, text){
+    const node = document.createElement(tag);
+    if(className) node.className = className;
+    if(text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function buildAccuracyTable(r){
+    const table = el("table", "recap-table");
+    [0, 6].forEach(start => {
+      const head = table.insertRow();
+      const body = table.insertRow();
+      r.monthlyAccuracy.slice(start, start + 6).forEach((m, i) => {
+        head.appendChild(el("th", "", `${start + i + 1}월`));
+        const cell = body.insertCell();
+        cell.textContent = m.rate === null ? "-" : `${m.rate}%`;
+        if(m.total) cell.appendChild(el("small", "", `${m.hits}/${m.total}`));
+      });
+    });
+    return table;
+  }
+
+  function buildMvpBox(r){
+    const mvpBox = el("div", "recap-mvp");
+    mvpBox.appendChild(el("div", "recap-mvp-title", r.mvp ? `👑 올해의 MVP · ${r.mvp}월` : "👑 올해의 MVP · 없음"));
+    if(r.mvp){
+      mvpBox.appendChild(el("div", "recap-muted", `⭐ 강조한 항목 ${r.mvpStars}개`));
+      if(r.highlights.length){
+        const list = el("ul");
+        r.highlights.forEach(it => list.appendChild(el("li", "", (it.starred ? "⭐ " : "") + it.text)));
+        mvpBox.appendChild(list);
+      }
+    } else {
+      mvpBox.appendChild(el("div", "recap-muted", "⭐로 강조한 항목이 없었어요."));
+    }
+    return mvpBox;
+  }
+
+  function buildChart(r){
+    const chart = el("div", "recap-chart");
+    r.months.forEach((value, i) => {
+      const col = el("div", "recap-col" + (r.mvp === i+1 ? " mvp" : ""));
+      const track = el("div", "recap-track");
+      const fill = el("div", "recap-fill");
+      fill.style.height = value + "%";
+      track.appendChild(fill);
+      col.title = `${i+1}월 ${value}%`;
+      col.appendChild(track);
+      col.appendChild(el("div", "", `${i+1}월`));
+      chart.appendChild(col);
+    });
+    return chart;
+  }
+
+  // 1월 첫 주 팝업에서만 쓰는 넘김 페이지 (마지막 장은 정리 카드)
+  function buildRecapPages(entry){
+    const r = computeRecap(entry);
+    const slide = (...nodes) => {
+      const page = el("div", "recap-card recap-slide recap-anim");
+      page.append(...nodes);
+      return page;
+    };
+    const big = value => {
+      const node = el("div", "recap-big", value === null ? "-" : `${value}%`);
+      if(value !== null) node.dataset.count = value;
+      return node;
+    };
+    return [
+      () => slide(
+        el("div", "recap-emoji", "🔮"),
+        el("div", "recap-eyebrow", `${entry.year} YEAR RECAP`),
+        el("div", "recap-title", entry.name ? `${entry.name}님의 ${entry.year}년` : `나의 ${entry.year}년`),
+        el("div", "recap-motto", entry.title ? `올해의 다짐 · ${entry.title}` : "한 해를 함께 돌아볼까요?")
+      ),
+      () => slide(
+        el("div", "recap-title", "운세, 얼마나 맞았을까?"),
+        big(r.accuracy),
+        el("div", "recap-muted", `이벤트 ${r.events}개 중 ${r.hits}개 적중`),
+        buildAccuracyTable(r)
+      ),
+      () => slide(
+        el("div", "recap-title", "계획은 얼마나 해냈을까?"),
+        big(r.achievement),
+        el("div", "recap-muted", `계획 ${r.actions}개 중 ${r.done}개 완료`),
+        el("div", "recap-chart-title", "월별 계획 달성도"),
+        buildChart(r)
+      ),
+      () => slide(
+        el("div", "recap-emoji", "👑"),
+        el("div", "recap-title", r.mvp ? `가장 빛난 달은 ${r.mvp}월` : "올해의 MVP 달"),
+        buildMvpBox(r)
+      ),
+      () => {
+        const card = buildRecapCard(entry);
+        card.classList.add("recap-anim");
+        return card;
+      }
+    ];
+  }
+
+  function countUp(page){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    page.querySelectorAll("[data-count]").forEach(node => {
+      const target = Number(node.dataset.count);
+      let frame = 0;
+      const tick = () => {
+        frame++;
+        node.textContent = Math.round(target * Math.min(frame / 45, 1)) + "%";
+        if(frame < 45) requestAnimationFrame(tick);
+      };
+      node.textContent = "0%";
+      requestAnimationFrame(tick);
+    });
+  }
+
+  let pages = [], pageIndex = 0, turning = false;
+
+  function showPage(index){
+    if(turning || index < 0 || index >= pages.length) return;
+    const book = document.getElementById("recapBody");
+    const current = book.firstElementChild;
+    const page = el("div", "recap-page");
+    page.appendChild(pages[index]());
+    const forward = index > pageIndex;
+    pageIndex = index;
+
+    document.getElementById("recapDots").replaceChildren(...pages.map((_, i) => el("span", i === index ? "active" : "")));
+    document.getElementById("recapPrevBtn").disabled = index === 0;
+    document.getElementById("recapNextBtn").disabled = index === pages.length - 1;
+    document.getElementById("recapSaveBtn").style.display = index === pages.length - 1 ? "" : "none";
+    recapModal.querySelector(".recap-box").scrollTop = 0;
+
+    if(!current || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      book.replaceChildren(page);
+      countUp(page);
+      return;
+    }
+
+    turning = true;
+    const flat = { transform: "rotateY(0deg)", opacity: 1 };
+    const folded = { transform: "rotateY(-100deg)", opacity: .2 };
+    const timing = { duration: 600, easing: "ease-in-out", fill: "forwards" };
+    let animation;
+    if(forward){
+      // 현재 장을 넘기면 아래의 다음 장이 드러남
+      current.classList.add("turning");
+      book.prepend(page);
+      animation = current.animate([flat, folded], timing);
+    } else {
+      // 이전 장이 다시 덮으며 들어옴
+      page.classList.add("turning");
+      book.appendChild(page);
+      animation = page.animate([folded, flat], timing);
+    }
+    countUp(page);
+    animation.onfinish = () => {
+      current.remove();
+      page.classList.remove("turning");
+      animation.cancel();
+      turning = false;
+    };
+  }
+
+  function buildRecapCard(entry){
+    const r = computeRecap(entry);
+    const card = el("div", "recap-card");
+    card.appendChild(el("div", "recap-eyebrow", `${entry.year} YEAR RECAP`));
+    card.appendChild(el("div", "recap-title", entry.name ? `${entry.name}님의 ${entry.year}년` : `나의 ${entry.year}년`));
+    if(entry.title) card.appendChild(el("div", "recap-motto", `올해의 다짐 · ${entry.title}`));
+
+    const stats = el("div", "recap-stats");
+    [
+      ["🔮 운세 적중률", r.accuracy, `이벤트 ${r.events}개 중 ${r.hits}개`],
+      ["📈 계획 달성도", r.achievement, `계획 ${r.actions}개 중 ${r.done}개`]
+    ].forEach(([label, value, sub]) => {
+      const box = el("div", "recap-stat");
+      box.appendChild(el("div", "recap-stat-label", label));
+      box.appendChild(el("div", "recap-stat-value", value === null ? "-" : `${value}%`));
+      box.appendChild(el("div", "recap-stat-sub", sub));
+      stats.appendChild(box);
+    });
+    card.appendChild(stats);
+
+    card.appendChild(buildMvpBox(r));
+
+    card.appendChild(el("div", "recap-chart-title", "월별 운세 적중률"));
+    card.appendChild(buildAccuracyTable(r));
+    card.appendChild(el("div", "recap-chart-title", "월별 계획 달성도"));
+    card.appendChild(buildChart(r));
+
+    card.appendChild(el("div", "recap-comment", recapComment(r)));
+    card.appendChild(el("div", "recap-brand", "🔮 포춘 플래너"));
+    return card;
+  }
+
+  function saveRecapImage(entry){
+    if(typeof html2canvas === 'undefined') {
+      alert("html2canvas 라이브러리가 로드되지 않았습니다.");
+      return;
+    }
+    // 팝업 스크롤에 잘리지 않도록 화면 밖에 고정 폭으로 다시 그려서 캡처
+    const stage = el("div", "recap-export-stage");
+    const card = buildRecapCard(entry);
+    stage.appendChild(card);
+    document.body.appendChild(stage);
+    html2canvas(card, { backgroundColor: "#ffffff", scale: 2 }).then(canvas => {
+      const link = document.createElement("a");
+      const namePart = entry.name ? entry.name + "_" : "";
+      link.download = `${namePart}${entry.year}년_리캡.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }).catch(e => {
+      console.error(e);
+      alert("이미지를 만들지 못했어요. 다시 시도해 주세요.");
+    }).finally(() => stage.remove());
+  }
+
+  const recapModal = document.getElementById("recapModal");
+  const archiveModal = document.getElementById("archiveModal");
+  let popupEntry = null;
+  let archiveEntry = null;
+
+  function openRecapPopupIfNeeded(){
+    if(currentMonth !== 1 || today.getDate() > RECAP_AUTO_DAYS) return false;
+    const entry = (readArchive() || {})[currentYear - 1];
+    if(!entry || entry.hideAuto) return false;
+    popupEntry = entry;
+    pages = buildRecapPages(entry);
+    recapModal.classList.add("open");
+    showPage(0);
+    return true;
+  }
+
+  function showArchiveYear(year){
+    const archive = readArchive() || {};
+    const years = Object.keys(archive).sort((a,b) => b - a);
+    const yearsEl = document.getElementById("archiveYears");
+    const body = document.getElementById("archiveBody");
+    const saveBtn = document.getElementById("archiveSaveBtn");
+    const selected = year || years[0];
+    archiveEntry = archive[selected] || null;
+
+    yearsEl.replaceChildren(...years.map(y => {
+      const btn = el("button", y === String(selected) ? "active" : "", `${y}년`);
+      btn.addEventListener("click", () => showArchiveYear(y));
+      return btn;
+    }));
+    body.replaceChildren(archiveEntry
+      ? buildRecapCard(archiveEntry)
+      : el("div", "recap-empty", "아직 보관된 리캡이 없어요. 해가 바뀌면 올해 기록이 여기에 쌓여요."));
+    saveBtn.style.display = archiveEntry ? "" : "none";
+  }
+
+  document.getElementById("archiveBtn").addEventListener("click", () => {
+    showArchiveYear();
+    archiveModal.classList.add("open");
+  });
+  document.getElementById("archiveCloseBtn").addEventListener("click", () => archiveModal.classList.remove("open"));
+  document.getElementById("archiveSaveBtn").addEventListener("click", () => saveRecapImage(archiveEntry));
+  document.getElementById("recapPrevBtn").addEventListener("click", () => showPage(pageIndex - 1));
+  document.getElementById("recapNextBtn").addEventListener("click", () => showPage(pageIndex + 1));
+  document.getElementById("recapCloseBtn").addEventListener("click", () => recapModal.classList.remove("open"));
+  document.getElementById("recapSaveBtn").addEventListener("click", () => saveRecapImage(popupEntry));
+  document.getElementById("recapHideBtn").addEventListener("click", () => {
+    updateArchive(a => { if(a[popupEntry.year]) a[popupEntry.year].hideAuto = true; });
+    recapModal.classList.remove("open");
+  });
+  [recapModal, archiveModal].forEach(modal => {
+    modal.addEventListener("click", e => { if(e.target === modal) modal.classList.remove("open"); });
+  });
+
   /* ---------------- INIT ---------------- */
   refreshModeButtons();
   render();
+  if(!openRecapPopupIfNeeded() && rolledOver){
+    const notice = el("div", "notice-toast", "지난해 기록은 '📚 지난 리캡'에 보관했어요.");
+    document.body.appendChild(notice);
+    setTimeout(() => notice.remove(), 6000);
+  }
 })();
 </script>
 
